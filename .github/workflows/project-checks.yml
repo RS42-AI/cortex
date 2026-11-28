@@ -1,0 +1,29 @@
+name: Cortex project checks
+on:
+  push:
+    branches: ["**"]
+permissions:
+  contents: read
+jobs:
+  project-checks:
+    name: RS42 project checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - name: Install the locked dependencies
+        run: npm ci
+      - name: Run the actual application tests
+        run: npm test
+      - name: Check types and formatting
+        run: npm run check
+      - name: Check publication boundaries
+        run: npm run check:publication
+      - name: Build the site without deploying
+        run: npx quartz build
