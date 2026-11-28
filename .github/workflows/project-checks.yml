@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   project-checks:
-    name: Cortex checks
+    name: RS42 project checks
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
